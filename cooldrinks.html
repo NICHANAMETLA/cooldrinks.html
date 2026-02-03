@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoolDrinks Hub | Refresh Your World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Pacifico&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Variables & Modern Reset */
+        :root {
+            --primary: #00BCD4;
+            /* Cyan */
+            --secondary: #0288D1;
+            /* Light Blue */
+            --accent: #B2EBF2;
+            /* Pale Cyan */
+            --dark-blue: #01579B;
+            --text-dark: #263238;
+            --text-light: #ECEFF1;
+            --white: #ffffff;
+            --gradient-bg: linear-gradient(135deg, #E0F7FA 0%, #FFFFFF 100%);
+            --card-shadow: 0 10px 20px rgba(0, 188, 212, 0.15);
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--gradient-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3 {
+            font-weight: 700;
+            color: var(--dark-blue);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Header & Nav */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 2rem;
+            color: var(--secondary);
+            text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        #hero {
+            position: relative;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            background: url('https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            /* Using a generic "refreshing drink/splash" image */
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(1, 87, 155, 0.7), rgba(0, 188, 212, 0.6));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            padding: 20px;
+            animation: heroFadeIn 1.2s ease-out;
+        }
+
+        @keyframes heroFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+            font-family: 'Pacifico', cursive;
+            letter-spacing: 1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--white);
+            color: var(--secondary);
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Drinks Section */
+        #drinks {
+            padding: 6rem 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .drink-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 188, 212, 0.1);
+            position: relative;
+        }
+
+        .drink-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 188, 212, 0.25);
+        }
+
+        .drink-img-box {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+            background: #f9f9f9;
+        }
+
+        .drink-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .drink-card:hover .drink-img {
+            transform: scale(1.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .drink-details {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .drink-name {
+            font-size: 1.35rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .drink-price {
+            display: block;
+            color: var(--secondary);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+        }
+
+        .buy-btn {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            font-family: inherit;
+        }
+
+        .buy-btn:hover {
+            opacity: 0.9;
+            box-shadow: 0 5px 15px rgba(2, 136, 209, 0.4);
+        }
+
+        /* About Section */
+        #about {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--dark-blue), var(--secondary));
+            color: white;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .feature-icons {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Contact Section */
+        #contact {
+            padding: 6rem 0;
+        }
+
+        .contact-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            transition: var(--transition);
+            background: #fcfcfc;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--dark-blue);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #001220;
+            color: var(--white);
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-weight: bold;
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .feature-icons {
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">CoolDrinks Hub</a>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#drinks">Drinks</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Refresh Your World with Every Sip</h1>
+            <p class="hero-subtitle">Taste the chill. Feel the thrill. Pure refreshment in every bottle.</p>
+            <a href="#drinks" class="hero-btn">Explore Flavors</a>
+        </div>
+    </section>
+
+    <section id="drinks">
+        <div class="container">
+            <h2 class="section-title">Our Refreshing Collection</h2>
+            <div class="product-grid">
+                <!-- Drink 1: Cola -->
+                <div class="drink-card">
+                    <div class="badge">Bestseller</div>
+                    <div class="drink-img-box">
+                        <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80"
+                            alt="Cola Drink" class="drink-img">
+                    </div>
+                    <div class="drink-details">
+                        <h3 class="drink-name">Classic Cola</h3>
+                        <span class="drink-price">₹40</span>
+                        <button class="buy-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- Drink 2: Orange Soda -->
+                <div class="drink-card">
+                    <div class="badge">Zesty</div>
+                    <div class="drink-img-box">
+                        <img src="https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=600&q=80"
+                            alt="Orange Soda" class="drink-img">
+                    </div>
+                    <div class="drink-details">
+                        <h3 class="drink-name">Orange Splash</h3>
+                        <span class="drink-price">₹45</span>
+                        <button class="buy-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- Drink 3: Lemon Soda -->
+                <div class="drink-card">
+                    <div class="badge">Citrus Kick</div>
+                    <div class="drink-img-box">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80"
+                            alt="Lemon Soda" class="drink-img">
+                    </div>
+                    <div class="drink-details">
+                        <h3 class="drink-name">Lemon Fizz</h3>
+                        <span class="drink-price">₹35</span>
+                        <button class="buy-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- Drink 4: Energy Drink -->
+                <div class="drink-card">
+                    <div class="badge">Power Up</div>
+                    <div class="drink-img-box">
+                        <!-- Unsplash placeholder for energy drink vibe -->
+                        <img src="https://images.unsplash.com/photo-1626885868882-99071c6d338a?auto=format&fit=crop&w=600&q=80"
+                            alt="Energy Drink" class="drink-img">
+                    </div>
+                    <div class="drink-details">
+                        <h3 class="drink-name">Volt Energy</h3>
+                        <span class="drink-price">₹110</span>
+                        <button class="buy-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- Drink 5: Iced Tea -->
+                <div class="drink-card">
+                    <div class="badge">Cool & Calm</div>
+                    <div class="drink-img-box">
+                        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80"
+                            alt="Iced Tea" class="drink-img">
+                    </div>
+                    <div class="drink-details">
+                        <h3 class="drink-name">Lemon Iced Tea</h3>
+                        <span class="drink-price">₹60</span>
+                        <button class="buy-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <!-- Drink 6: Fruit Soda -->
+                <div class="drink-card">
+                    <div class="badge">Mixed Berry</div>
+                    <div class="drink-img-box">
+                        <img src="https://images.unsplash.com/photo-1543253687-c59975d71241?auto=format&fit=crop&w=600&q=80"
+                            alt="Fruit Flavored Soda" class="drink-img">
+                    </div>
+                    <div class="drink-details">
+                        <h3 class="drink-name">Berry Blast</h3>
+                        <span class="drink-price">₹50</span>
+                        <button class="buy-btn">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title" style="color:white; border-color:white;">Why CoolDrinks?</h2>
+            <div class="about-content">
+                <p class="about-text">
+                    We believe that a drink is more than just a thirst quencher—it's an experience.
+                    At CoolDrinks Hub, we source the finest ingredients to craft beverages that are bursting with flavor
+                    and fizz.
+                    From our zero-calorie options to our natural fruit blends, freshness is guaranteed in every bottle.
+                </p>
+                <div class="feature-icons">
+                    <div class="feature-item">
+                        <div class="feature-icon">❄️</div>
+                        <span>Always Chilled</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🍋</div>
+                        <span>Natural Flavors</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <span>Instant Energy</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="contact-card">
+                <h2 class="section-title">Get in Touch</h2>
+                <form>
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-socials">
+                <a href="#" class="social-icon">F</a>
+                <a href="#" class="social-icon">T</a>
+                <a href="#" class="social-icon">I</a>
+            </div>
+            <p class="copyright">&copy; 2024 CoolDrinks Hub. Keep it cool.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
